@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comivance | Inteligência para Afiliados</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: #f1f5f9;
+}
+header {
+  padding: 24px 6%;
+  border-bottom: 1px solid #263449;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+.logo span { color: #34d399; }
+.status {
+  color: #34d399;
+  font-size: 13px;
+}
+.hero {
+  padding: 80px 6% 60px;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  max-width: 900px;
+  margin: 20px auto;
+}
+h1 span { color: #34d399; }
+p {
+  color: #aab8cc;
+  line-height: 1.7;
+}
+button, .btn {
+  background: #34d399;
+  color: #071a14;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover {
+  background: #6ee7b7;
+}
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: #151f32;
+  border: 1px solid #29364b;
+  border-radius: 14px;
+  padding: 24px;
+}
+.number {
+  font-size: 30px;
+  color: #34d399;
+  font-weight: bold;
+}
+label {
+  display: block;
+  margin: 15px 0 8px;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #40506a;
+  background: #0b1120;
+  color: white;
+  border-radius: 7px;
+  font-size: 16px;
+}
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  background: #102d27;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.notice {
+  font-size: 13px;
+  color: #aab8cc;
+}
+footer {
+  padding: 35px;
+  text-align: center;
+  border-top: 1px solid #263449;
+  color: #aab8cc;
+}
+a { color: #34d399; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">comi<span>vance</span></div>
+  <div class="status">● Em desenvolvimento</div>
+</header>
+
+<div class="hero">
+  <p>TECNOLOGIA PARA MARKETING DE AFILIADOS</p>
+  <h1>Inteligência que transforma ofertas em <span>oportunidades.</span></h1>
+  <p>Uma plataforma para centralizar produtos, analisar comissões e organizar a divulgação de ofertas em múltiplos marketplaces.</p>
+  <a class="btn" href="#demo">Explorar demonstração</a>
+</div>
+
+<section>
+  <h2>Uma operação mais inteligente</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Descoberta de ofertas</h3>
+      <p>Organização e seleção de produtos com potencial de conversão.</p>
+    </div>
+    <div class="card">
+      <h3>Análise de comissões</h3>
+      <p>Estimativa de receitas e avaliação de oportunidades comerciais.</p>
+    </div>
+    <div class="card">
+      <h3>Gestão de divulgação</h3>
+      <p>Preparação e planejamento de mensagens promocionais.</p>
+    </div>
+    <div class="card">
+      <h3>Integrações</h3>
+      <p>Conexões planejadas com marketplaces mediante autorização e disponibilidade de APIs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Painel demonstrativo</h2>
+  <p>Experimente uma simulação das funcionalidades da plataforma.</p>
+
+  <div class="grid">
+    <div class="card">
+      <p>Marketplaces planejados</p>
+      <div class="number">4</div>
+    </div>
+    <div class="card">
+      <p>Produtos de exemplo</p>
+      <div class="number">120</div>
+    </div>
+    <div class="card">
+      <p>Ofertas simuladas</p>
+      <div class="number">35</div>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="card">
+    <h2>Simulador de ofertas e comissões</h2>
+
+    <label for="marketplace">Marketplace</label>
+    <select id="marketplace">
+      <option>Mercado Livre</option>
+      <option>Shopee</option>
+      <option>Amazon</option>
+      <option>TikTok Shop</option>
+    </select>
+
+    <label for="produto">Nome do produto</label>
+    <input id="produto" value="Fone Bluetooth">
+
+    <label for="preco">Preço do produto (R$)</label>
+    <input id="preco" type="number" min="0" value="99.90">
+
+    <label for="comissao">Comissão hipotética (%)</label>
+    <input id="comissao" type="number" min="0" max="100" value="10">
+
+    <label for="vendas">Quantidade estimada de vendas</label>
+    <input id="vendas" type="number" min="0" step="1" value="20">
+
+    <br><br>
+    <button onclick="simular()">Simular oportunidade</button>
+
+    <div class="result" id="resultado" aria-live="polite">
+      Preencha os campos e clique em simular.
+    </div>
+
+    <p class="notice">
+      Demonstração com dados fictícios. Não realiza consultas externas,
+      gera links de afiliados ou envia mensagens reais.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>Ecossistema de integrações</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mercado Livre</h3>
+      <p>Integração em avaliação.</p>
+    </div>
+    <div class="card">
+      <h3>Shopee</h3>
+      <p>Integração planejada.</p>
+    </div>
+    <div class="card">
+      <h3>Amazon</h3>
+      <p>Integração planejada.</p>
+    </div>
+    <div class="card">
+      <h3>TikTok Shop</h3>
+      <p>Integração planejada.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Comivance</strong>
+  <p>Automação e inteligência para marketing de afiliados.</p>
+  <p>Contato: <a href="mailto:comivance7@gmail.com">comivance7@gmail.com</a></p>
+  <p>© 2026 Comivance. Projeto em desenvolvimento.</p>
+  <p class="notice">
+    Plataforma independente, sem vínculo oficial com os marketplaces mencionados.
+  </p>
+</footer>
+
+<script>
+function simular() {
+  const marketplace = document.getElementById('marketplace').value;
+  const produto = document.getElementById('produto').value.trim();
+  const preco = document.getElementById('preco').valueAsNumber;
+  const comissao = document.getElementById('comissao').valueAsNumber;
+  const vendas = document.getElementById('vendas').valueAsNumber;
+  const resultado = document.getElementById('resultado');
+
+  if (!produto || !Number.isFinite(preco) ||
+      !Number.isFinite(comissao) || !Number.isFinite(vendas) ||
+      preco < 0 || comissao < 0 || comissao > 100 ||
+      vendas < 0 || !Number.isInteger(vendas)) {
+    resultado.textContent = 'Preencha os campos com valores válidos.';
+    return;
+  }
+
+  const ganho = preco * comissao / 100;
+  const total = ganho * vendas;
+
+  const moeda = valor => valor.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  });
+
+  resultado.textContent =
+    'SIMULAÇÃO DE OPORTUNIDADE\n\n' +
+    'Marketplace: ' + marketplace + '\n' +
+    'Produto: ' + produto + '\n' +
+    'Preço: ' + moeda(preco) + '\n' +
+    'Comissão por venda: ' + moeda(ganho) + '\n' +
+    'Receita estimada: ' + moeda(total) + '\n\n' +
+    'MODELO DE DIVULGAÇÃO\n\n' +
+    produto + '\n' +
+    'Preço de exemplo: ' + moeda(preco) + '\n' +
+    'Link de afiliado: aguardando integração autorizada.';
+}
+</script>
+
+</body>
+</html>
